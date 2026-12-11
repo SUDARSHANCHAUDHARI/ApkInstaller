@@ -27,9 +27,13 @@ def main():
     apk = Path(a.apk)
     if not apk.is_file():
         print(f"apk not found: {apk}"); sys.exit(1)
-    cmd = ["adb"] + (["-s", a.device] if a.device else []) + ["install", "-r", str(apk)]
+    # absolute path so a file name starting with "-" is never read as an adb option
+    cmd = ["adb"] + (["-s", a.device] if a.device else []) + ["install", "-r", str(apk.resolve())]
     print(f"  installing {apk.name}…")
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True)
+    except FileNotFoundError:
+        print("  ✗ adb not found on PATH (install Android platform-tools)"); sys.exit(1)
     ok = r.returncode == 0 and "Success" in (r.stdout + r.stderr)
     print(("  ✓ installed" if ok else "  ✗ failed:\n  " + (r.stderr or r.stdout).strip()))
     sys.exit(0 if ok else 1)
