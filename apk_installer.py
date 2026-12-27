@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-apk_installer.py — ApkInstaller (SudarshanTechLabs)   [UNVERIFIED — test on your device]
+apk_installer.py — ApkInstaller (SudarshanTechLabs)
 
 Installs an APK onto a connected device/emulator via adb (reinstall, keep data). Stdlib only.
 
@@ -14,7 +14,7 @@ import subprocess
 from pathlib import Path
 
 ABOUT = ("\n  ApkInstaller v1.0\n  Author:  Sudarshan Chaudhari\n  Company: SudarshanTechLabs\n"
-         "  © 2026 SudarshanTechLabs. All rights reserved.\n  sunny.sudarshan@gmail.com\n")
+         "  © 2026 SudarshanTechLabs. MIT License.\n  sunny.sudarshan@gmail.com\n")
 
 
 def main():
